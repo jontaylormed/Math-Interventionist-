@@ -2,9 +2,9 @@
 
 How I teach students who are stuck in math, the research behind it, and the free tools I've built with AI and checked, on one page.
 
-**Live site:** <https://jontaylormed.github.io/>
+**Live site:** <https://jontaylormed.github.io/Math-Interventionist-/>
 
-**Source:** <https://github.com/jontaylormed/jontaylormed.github.io>
+**Source:** <https://github.com/jontaylormed/Math-Interventionist->
 
 **Site created by Claude and Jon Taylor.**
 
