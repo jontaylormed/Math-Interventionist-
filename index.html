@@ -1,0 +1,1093 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+html { -webkit-text-size-adjust: 100%; }
+:root { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+body { margin: 0; }
+img { max-width: 100%; }
+</style><title>Jon Taylor, M.Ed., Math Interventionist and AI Teaching Advocate</title>
+<meta name="description" content="Jon Taylor, math interventionist: how I teach students who are stuck in math, the research behind it, and the free tools I build and check.">
+<style>
+/* Layout: engineering paper. One vermilion number line carries the page: a real 0–1 line at the top, a real PreK–12 grade line for the tools. Everything else is quiet ink on grid. */
+@font-face { font-family: "Atkinson Hyperlegible"; src: url("assets/fonts/AtkinsonHyperlegible-400.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Atkinson Hyperlegible"; src: url("assets/fonts/AtkinsonHyperlegible-400i.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Atkinson Hyperlegible"; src: url("assets/fonts/AtkinsonHyperlegible-700.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Libre Baskerville"; src: url("assets/fonts/LibreBaskerville-400i.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+
+:root {
+  --paper: #e8eee7;
+  --paper-raised: #f3f6f1;
+  --grid: rgba(37, 92, 110, 0.09);
+  --grid-major: rgba(37, 92, 110, 0.16);
+  --ink: #15263a;
+  --ink-soft: #46566a;
+  --rule: #9aabb3;
+  --line: #c93b22;
+  --line-wash: rgba(201, 59, 34, 0.10);
+  --piece: #2d5b86;
+  --note-bg: #fbe9a6;
+  --note-ink: #4a3a00;
+  --body: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+  --voice: "Libre Baskerville", Georgia, "Times New Roman", serif;
+  --measure: 64ch;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #111a1f; --paper-raised: #17232a; --grid: rgba(150, 205, 215, 0.06); --grid-major: rgba(150, 205, 215, 0.11);
+    --ink: #e3ebe5; --ink-soft: #a7b5b3; --rule: #3e4f57; --line: #ff6d50; --line-wash: rgba(255, 109, 80, 0.13);
+    --piece: #86b6e6; --note-bg: #4a3d0c; --note-ink: #ffe9a0; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #111a1f; --paper-raised: #17232a; --grid: rgba(150, 205, 215, 0.06); --grid-major: rgba(150, 205, 215, 0.11);
+  --ink: #e3ebe5; --ink-soft: #a7b5b3; --rule: #3e4f57; --line: #ff6d50; --line-wash: rgba(255, 109, 80, 0.13);
+  --piece: #86b6e6; --note-bg: #4a3d0c; --note-ink: #ffe9a0; color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(var(--grid-major) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-major) 1px, transparent 1px),
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--paper); }
+a { color: inherit; text-decoration-color: var(--line); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+a:hover { color: var(--line); }
+:focus-visible { outline: 3px solid var(--line); outline-offset: 3px; border-radius: 2px; }
+
+.wrap { max-width: 1080px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+
+/* top bar */
+.bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--paper); border-bottom: 1px solid var(--rule); }
+.bar .wrap { display: flex; align-items: center; gap: 1rem; padding-block: 0.6rem; flex-wrap: wrap; }
+.bar .name { font-weight: 700; text-decoration: none; letter-spacing: 0.01em; }
+.bar nav { display: flex; gap: 1.1rem; flex-wrap: wrap; margin-left: auto; align-items: center; font-size: 0.95rem; }
+.bar nav a { text-decoration: none; }
+.bar nav a:hover { text-decoration: underline; }
+.bar .doc { border: 1.5px solid var(--ink); padding: 0.15rem 0.6rem; border-radius: 3px; }
+.bar .doc:hover { border-color: var(--line); }
+@media (max-width: 640px) { .bar nav .sec { display: none; } }
+
+/* Jon-to-confirm notes, removed before publishing */
+.jon { background: var(--note-bg); color: var(--note-ink); padding: 0 0.3em; border-radius: 2px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.jon::before { content: "Jon checks: "; font-weight: 700; font-size: 0.8em; letter-spacing: 0.03em; }
+
+/* type */
+h1, h2, h3 { line-height: 1.15; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(2.4rem, 6vw, 3.6rem); font-weight: 700; letter-spacing: -0.01em; }
+h2 { font-size: clamp(1.6rem, 3.4vw, 2.1rem); font-weight: 700; }
+h3 { font-size: 1.3rem; font-weight: 700; }
+.eyebrow { font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-soft); font-weight: 700; }
+.voice { font-family: var(--voice); font-style: italic; font-size: 1.22rem; line-height: 1.55; }
+p { margin: 0; max-width: var(--measure); }
+
+section { padding-block: 3.5rem; }
+.section-head { display: grid; gap: 0.6rem; margin-bottom: 2rem; }
+.section-head p { color: var(--ink-soft); }
+
+/* hero */
+.hero .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 2.5rem; align-items: start; padding-block: 3rem 3.5rem; }
+.hero .intro { display: grid; gap: 1.1rem; min-width: 0; }
+.hero .voice { font-size: clamp(1.3rem, 2.6vw, 1.6rem); }
+@media (max-width: 820px) { .hero .wrap { grid-template-columns: minmax(0, 1fr); gap: 1.8rem; } }
+@media (min-width: 821px) { .hero .intro { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 5rem); } }
+
+.recut { background: var(--paper-raised); border: 1.5px solid var(--ink); border-radius: 4px; padding: 1rem 1rem 1.1rem; display: grid; gap: 0.8rem; min-width: 0; }
+.recut svg { width: 100%; height: auto; display: block; }
+.demos { display: grid; gap: 1.1rem; min-width: 0; }
+.demo-label { font-size: 0.74rem; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 700; color: var(--line); }
+svg .pa-soft { fill: var(--piece); opacity: 0.28; }
+svg .gridline { stroke: var(--ink); stroke-width: 1.5; }
+svg .frame { fill: none; stroke: var(--ink); stroke-width: 2.5; }
+.pm-history { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.15rem; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+.pm-history li { display: flex; gap: 0.6rem; align-items: baseline; }
+.pm-history li .why { font-size: 0.82rem; }
+.pm-expr { font-size: clamp(1.5rem, 3.4vw, 2rem); font-weight: 700; letter-spacing: 0.02em; font-variant-numeric: tabular-nums; margin: 0; }
+.pm-expr mark { background: var(--line-wash); color: inherit; border-bottom: 3px solid var(--line); padding: 0 0.1em; }
+.chip { font: inherit; font-weight: 700; font-size: 1rem; background: var(--paper); color: var(--ink); border: 1.5px solid var(--ink); border-radius: 3px; padding: 0.35rem 0.8rem; cursor: pointer; font-variant-numeric: tabular-nums; }
+.chip:hover { border-color: var(--line); color: var(--line); }
+.recut .caption { min-height: 3.2em; }
+.recut .row { display: flex; gap: 0.6rem; flex-wrap: wrap; align-items: center; }
+.btn { font: inherit; font-weight: 700; font-size: 0.98rem; background: var(--ink); color: var(--paper); border: 1.5px solid var(--ink); border-radius: 3px; padding: 0.45rem 0.9rem; cursor: pointer; }
+.btn:hover { background: var(--line); border-color: var(--line); color: #fff; }
+.btn:disabled { opacity: 0.4; cursor: default; background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.btn.ghost { background: transparent; color: var(--ink); }
+.btn.ghost:hover { color: #fff; }
+.steps { font-size: 0.85rem; color: var(--ink-soft); margin-left: auto; font-variant-numeric: tabular-nums; }
+
+svg .ln { stroke: var(--line); stroke-width: 3; }
+svg .tk { stroke: var(--line); stroke-width: 2; }
+svg .tk12 { stroke: var(--line); stroke-width: 1.2; }
+svg .lab { fill: var(--ink); font-family: var(--body); font-size: 17px; }
+svg .lab.big { font-size: 20px; font-weight: 700; }
+svg .lab.soft { fill: var(--ink-soft); font-size: 14px; }
+svg .pa { fill: var(--piece); }
+svg .pb { fill: var(--line); }
+svg .cut { stroke: var(--paper-raised); stroke-width: 2; }
+svg .fresh { animation: settle 420ms ease-out both; }
+@keyframes settle { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { svg .fresh { animation: none; } }
+
+/* beliefs */
+.beliefs { display: grid; gap: 0; border-top: 1.5px solid var(--ink); }
+.belief { display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr); gap: 1.5rem 2.5rem; padding-block: 2rem; border-bottom: 1px solid var(--rule); }
+.belief .label { display: grid; gap: 0.4rem; align-content: start; }
+.belief .label .eyebrow { color: var(--line); }
+.belief .text { display: grid; gap: 0.9rem; min-width: 0; }
+@media (max-width: 760px) { .belief { grid-template-columns: minmax(0, 1fr); gap: 0.8rem; } }
+
+.tags { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: flex-start; }
+details.tag { flex: 1 1 100%; max-width: var(--measure); }
+details.tag summary { list-style: none; cursor: pointer; display: inline-flex; align-items: baseline; gap: 0.45rem; font-size: 0.88rem; border: 1.5px solid var(--rule); background: var(--paper-raised); border-radius: 3px; padding: 0.2rem 0.6rem; }
+details.tag summary::-webkit-details-marker { display: none; }
+details.tag summary::before { content: "+"; font-weight: 700; color: var(--line); width: 0.8em; }
+details.tag[open] summary::before { content: "−"; }
+details.tag summary:hover { border-color: var(--line); }
+details.tag summary b { font-weight: 700; }
+details.tag .ev { margin-top: 0.5rem; border-left: 3px solid var(--line); padding: 0.4rem 0 0.4rem 0.9rem; display: grid; gap: 0.35rem; font-size: 0.95rem; }
+details.tag .ev .limit { color: var(--ink-soft); }
+details.tag .ev .limit b { color: var(--ink); }
+
+/* grade line */
+.gl { --cols: 14; display: grid; gap: 0; border-top: 1.5px solid var(--ink); }
+.ruler, .track { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); }
+.ruler { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 3.1rem); z-index: 3; background: var(--paper); border-bottom: 3px solid var(--line); padding-top: 0.5rem; }
+.ruler span { font-size: 0.8rem; font-weight: 700; text-align: center; font-variant-numeric: tabular-nums; position: relative; padding-bottom: 0.45rem; }
+.ruler span::after { content: ""; position: absolute; left: 50%; bottom: -3px; width: 2px; height: 0.45rem; background: var(--line); }
+.tool { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 22rem); column-gap: 2.2rem; row-gap: 0.55rem; align-content: start; padding-block: 1.5rem; border-bottom: 1px solid var(--rule); }
+.tool > .head, .tool > .track, .tool > .gline { grid-column: 1 / -1; }
+
+/* per-tool grade line: PreK to 12, with the tool's range as a band */
+.gline { position: relative; display: grid; grid-template-columns: repeat(14, minmax(0, 1fr)); margin-bottom: 0.3rem; }
+.gline::before { content: ""; position: absolute; left: 0; right: 0; top: 15px; height: 2px; background: var(--rule); }
+.gline .band { position: absolute; top: 4px; height: 24px; border: 2px solid var(--line); background: var(--line-wash); border-radius: 12px; }
+.gline .band.teach { border-style: dashed; background: transparent; }
+.gline span.g { position: relative; text-align: center; padding-top: 32px; font-size: 0.74rem; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+.gline span.g::before { content: ""; position: absolute; left: calc(50% - 1px); top: 10px; width: 2px; height: 12px; background: var(--rule); }
+.gline span.g.in { color: var(--ink); font-weight: 700; }
+.gline span.g.in::before { background: var(--line); }
+
+/* belief marks, markers on screenshots, legend */
+.bm { display: inline-grid; place-items: center; flex: none; width: 1.45rem; height: 1.45rem; border-radius: 50%; background: var(--line); color: #fff; font-weight: 700; font-size: 0.8rem; margin-right: 0.5rem; font-variant-numeric: tabular-nums; }
+.legend { list-style: none; margin: 0.4rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem 1.3rem; font-size: 0.92rem; font-weight: 700; }
+.legend li { display: flex; align-items: center; }
+.ev-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.6rem; }
+.ev-list li { display: flex; align-items: flex-start; font-size: 0.97rem; }
+.ev-list li .bm { margin-top: 0.1rem; }
+.pin { position: absolute; transform: translate(-50%, -50%); width: 28px; height: 28px; border-radius: 50%; background: var(--line); color: #fff; font-weight: 700; font-size: 0.85rem; display: grid; place-items: center; box-shadow: 0 0 0 3px var(--paper-raised), 0 2px 6px rgba(0, 0, 0, 0.35); z-index: 2; pointer-events: none; }
+
+/* experience timeline */
+.timeline { list-style: none; margin: 2.5rem 0 0; padding: 0 0 0 1.4rem; border-left: 3px solid var(--line); display: grid; gap: 1.4rem; max-width: 52rem; }
+.timeline li { display: grid; grid-template-columns: minmax(0, 8.5rem) minmax(0, 1fr); gap: 0.3rem 1.4rem; position: relative; }
+.timeline li::before { content: ""; position: absolute; left: calc(-1.4rem - 8px); top: 0.45rem; width: 13px; height: 13px; border-radius: 50%; background: var(--paper); border: 3px solid var(--line); }
+.timeline .when { font-weight: 700; font-variant-numeric: tabular-nums; color: var(--line); }
+.timeline p { color: var(--ink-soft); margin-top: 0.15rem; }
+@media (max-width: 600px) { .timeline li { grid-template-columns: minmax(0, 1fr); } }
+.tool.noshot > * { grid-column: 1 / -1; }
+.tool .shot { grid-column: 2; grid-row: 3 / span 3; margin: 0; position: relative; align-self: start; }
+.tool .shot img.screen { display: block; width: 100%; height: auto; border: 1.5px solid var(--ink); border-radius: 3px; background: var(--paper-raised); }
+.tool .shot img.second { position: absolute; width: 58%; height: auto; right: -0.6rem; bottom: -1.2rem; border: 1.5px solid var(--ink); border-radius: 3px; box-shadow: -6px -6px 0 var(--paper); }
+.tool .shot img.char { position: absolute; width: 74px; height: auto; right: -0.8rem; bottom: -1.4rem; filter: drop-shadow(2px 3px 0 var(--paper)); }
+.tool .shot img.char.miner { width: 96px; right: -1.1rem; bottom: -1.2rem; }
+.tool .shot figcaption { font-size: 0.78rem; color: var(--ink-soft); margin-top: 0.35rem; letter-spacing: 0.02em; }
+.tool .shot.pair figcaption { margin-top: 1.6rem; }
+@media (max-width: 760px) { .tool { grid-template-columns: minmax(0, 1fr); } .tool .shot { grid-column: 1; grid-row: auto; margin-top: 0.4rem; margin-right: 0.8rem; } }
+
+/* hero portrait and belief diagrams */
+.role { font-weight: 700; font-size: clamp(1.05rem, 2.2vw, 1.3rem); color: var(--line); margin-top: 0.35rem; letter-spacing: 0.01em; }
+.who { display: flex; align-items: center; gap: 1.1rem; }
+.portrait { width: 104px; height: 104px; object-fit: cover; border: 1.5px solid var(--ink); border-radius: 3px; box-shadow: 6px 6px 0 var(--line); flex: none; }
+.diagram { width: 100%; max-width: 230px; height: auto; margin-top: 0.8rem; }
+.diagram .ink { stroke: var(--ink); stroke-width: 2; fill: none; }
+.diagram .red { stroke: var(--line); stroke-width: 3; fill: none; }
+.diagram .fill { fill: var(--piece); }
+.diagram .redfill { fill: var(--line); }
+.diagram .paper { fill: var(--paper-raised); stroke: var(--ink); stroke-width: 2; }
+.diagram text { fill: var(--ink); font-family: var(--body); font-size: 12px; }
+.diagram text.soft { fill: var(--ink-soft); font-size: 11px; }
+.about-grid { display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr); gap: 2.5rem; align-items: start; }
+.about-grid img { width: 100%; height: auto; border: 1.5px solid var(--ink); border-radius: 3px; box-shadow: 8px 8px 0 var(--line); }
+@media (max-width: 700px) { .about-grid { grid-template-columns: minmax(0, 1fr); } .about-grid img { max-width: 15rem; } }
+.tool .head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.4rem 0.9rem; }
+.tool .grades { font-size: 0.85rem; color: var(--ink-soft); font-weight: 700; font-variant-numeric: tabular-nums; }
+.tool .status { font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 700; border: 1.5px solid var(--ink-soft); color: var(--ink-soft); padding: 0 0.4rem; border-radius: 2px; }
+.tool .status.live { border-color: var(--line); color: var(--line); }
+.tool .check { font-size: 0.95rem; color: var(--ink-soft); }
+.tool .check b { color: var(--ink); }
+.track { height: 12px; align-items: center; }
+.track .span { height: 10px; background: var(--line); border-radius: 1px; }
+.track .span.next { background: repeating-linear-gradient(90deg, var(--line) 0 8px, transparent 8px 14px); }
+
+/* number path */
+.path { display: grid; gap: 0.7rem; background: var(--paper-raised); border: 1.5px solid var(--ink); border-radius: 4px; padding: 1rem; max-width: 640px; }
+.squares { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); border-left: 1.5px solid var(--ink); }
+.sq { aspect-ratio: 1; max-width: 100%; display: grid; place-items: center; border: 1.5px solid var(--ink); border-left: 0; font-weight: 700; font-variant-numeric: tabular-nums; font-size: clamp(0.8rem, 2.6vw, 1.1rem); }
+.sq.here { background: var(--line); color: #fff; }
+.sq.passed { background: var(--line-wash); }
+.under { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); font-size: 0.75rem; color: var(--ink-soft); font-variant-numeric: tabular-nums; border-top: 3px solid var(--line); }
+.under span { text-align: right; position: relative; padding-top: 0.3rem; }
+.under span::before { content: ""; position: absolute; right: 0; top: -3px; width: 2px; height: 0.4rem; background: var(--line); }
+.under span:first-child::after { content: "0"; position: absolute; left: 0; top: 0.3rem; }
+
+/* lists */
+.checks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.6rem 2.5rem; counter-reset: c; }
+.checks div { display: grid; gap: 0.35rem; border-top: 1.5px solid var(--ink); padding-top: 0.8rem; min-width: 0; }
+@media (max-width: 700px) { .checks { grid-template-columns: minmax(0, 1fr); } }
+.plain { display: grid; gap: 1rem; max-width: var(--measure); }
+.plain ul { margin: 0; padding-left: 1.2rem; display: grid; gap: 0.5rem; }
+
+.close { border-top: 3px solid var(--line); }
+.close .voice { font-size: clamp(1.25rem, 2.6vw, 1.55rem); max-width: 40ch; }
+footer { padding-block: 2rem 3rem; font-size: 0.9rem; color: var(--ink-soft); }
+
+/* demos styled like the real tools: Mr. Fraction's Factory (fx) and the PEMDAS Coach (pc). They keep their own light look in either theme. */
+@font-face { font-family: "Black Han Sans"; src: url("assets/fonts/BlackHanSans-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+.fx { background: #fdf8f0; color: #2c2214; border: 1.5px solid #c8b89a; border-radius: 12px; padding: 18px 20px; font-family: var(--body); color-scheme: light; min-width: 0; }
+.fx-title { font-size: 13px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #2c2214; margin-bottom: 12px; }
+.fx-areawrap { display: flex; flex-direction: column; align-items: center; margin: 4px 0 8px; }
+.fx-toplbl { display: flex; margin-left: 40px; height: 24px; }
+.fx-toplbl span, .fx-sidelbl span { font-family: "Black Han Sans", var(--body); font-size: 18px; color: #C2761A; display: flex; align-items: center; justify-content: center; }
+.fx-toplbl span { color: #b04a24; border-bottom: 3px solid #D85A30; margin-bottom: 4px; }
+.fx-arearow { display: flex; }
+.fx-sidelbl { width: 40px; display: flex; flex-direction: column; }
+.fx-sidelbl span { color: #2a6db3; border-right: 3px solid #378ADD; margin-right: 4px; }
+.fx-area { display: inline-grid; border: 2px solid #c8b89a; border-radius: 5px; overflow: hidden; }
+.fx-legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 14px; font-size: 12.5px; font-weight: 700; color: #7a5c3e; }
+.fx-legend span { display: inline-flex; align-items: center; gap: 5px; }
+.fx-legend i { width: 14px; height: 14px; border-radius: 3px; border: 1px solid #c8b89a; display: inline-block; }
+.fx-say { padding: 11px 14px; border-radius: 8px; background: #fef3e2; border-left: 4px solid #BA7517; font-size: 14.5px; line-height: 1.6; margin: 10px 0; color: #2c2214; max-width: none; }
+.fx-say.good { background: #edf7f1; border-left-color: #639922; }
+.fx-say.stop { background: #fdecea; border-left-color: #D85A30; }
+.fx-sum { font-family: "Black Han Sans", var(--body); font-size: 23px; text-align: center; margin: 6px 0 2px; color: #2c2214; max-width: none; }
+.fx-sum:empty { display: none; }
+.fx-sum .g { color: #4a7c2f; }
+.fx-steps { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-top: 10px; }
+.fx-btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 20px; border-radius: 8px; border: 2px solid transparent; font-family: var(--body); font-size: 14px; font-weight: 700; letter-spacing: 0.04em; cursor: pointer; color: #fff; }
+.fx-btn.orange { background: #c96a1f; border-color: #c96a1f; }
+.fx-btn.orange:hover { background: #e8843a; border-color: #e8843a; }
+.fx-btn.teal { background: #2e7a6e; border-color: #2e7a6e; }
+.fx-btn.teal:hover { background: #3d9e8e; border-color: #3d9e8e; }
+.fx-btn.ghost { background: #fdf8f0; color: #5a3e28; border-color: #c8b89a; }
+.fx-btn.ghost:hover { border-color: #c96a1f; color: #c96a1f; }
+.fx-btn:focus-visible { outline: 3px solid #2c2214; outline-offset: 2px; }
+.fx-foot { font-size: 12px; color: #7a5c3e; margin-top: 10px; text-align: center; max-width: none; }
+.fx-row { margin-bottom: 9px; }
+.fx-lbl { display: flex; align-items: baseline; gap: 8px; margin-bottom: 4px; font-size: 12.5px; font-weight: 700; color: #7a5c3e; }
+.fx-lbl .n { font-family: "Black Han Sans", var(--body); font-size: 17px; }
+.fx-row.a .n { color: #C2761A; }
+.fx-row.b .n { color: #1F7A6B; }
+.fx-row.r .n { color: #4a7c2f; }
+.fx-bar { height: 36px; display: flex; border: 2px solid #5a3e28; border-radius: 5px; overflow: hidden; background: #F6EFE2; }
+.fx-cell { flex: 1 1 0; border-right: 1.5px solid #5a3e28; background: #EDE2CC; }
+.fx-cell:last-child { border-right: 0; }
+.fx-cell.fa { background: #F2B45C; }
+.fx-cell.fa:nth-child(even) { background: #E29A34; }
+.fx-cell.fb { background: #4AA595; border-right-color: #DFF2ED; }
+.fx-cell.fb:nth-child(even) { background: #2C8474; }
+.fx-count { font-size: 11.5px; color: #7a5c3e; text-align: right; margin-top: 3px; }
+.fx-op { text-align: center; font-family: "Black Han Sans", var(--body); font-size: 22px; color: #7a5c3e; margin: -4px 0 4px; }
+
+.pc { background: #fbf6ec; color: #3b2f25; border: 1.5px solid #8a6d4b; border-radius: 12px; padding: 12px 16px 16px; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; font-size: 17px; line-height: 1.6; color-scheme: light; min-width: 0; }
+.pc-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; border-bottom: 3px solid #94401c; padding-bottom: 6px; margin-bottom: 10px; }
+.pc-bar h3 { font-size: 1.2rem; margin: 0; color: #94401c; font-family: inherit; }
+.pc-toggles { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 0.95rem; }
+.pc-toggles label { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; cursor: pointer; white-space: nowrap; }
+.pc-toggles input { width: 22px; height: 22px; accent-color: #6b3f1d; }
+.pc-lead { font-size: 1.1rem; font-weight: 600; margin: 4px 0 6px; color: #33261c; }
+.pc-lines { list-style: none; padding: 0; margin: 0 0 6px; }
+.pc-lines li { display: flex; flex-wrap: wrap; gap: 2px 14px; align-items: center; padding: 6px 0; border-top: 1px solid #e6dccb; }
+.pc-lines .snum { min-width: 52px; font-size: 0.8rem; color: #5c4a3a; }
+.pc-lines .ln { flex: 1 1 170px; font-size: 1.2rem; }
+.pc-lines .why { flex: 1 1 150px; color: #5c4a3a; font-size: 0.92rem; }
+.pc-math { font-size: 1.6rem; margin: 8px 0; max-width: none; }
+.pc sup { font-size: 0.65em; }
+.pc .op { display: inline-flex; flex-direction: column; align-items: center; line-height: 1.1; }
+.pc .op .tag { font-size: 0.5em; font-weight: 700; letter-spacing: 0.02em; color: #5c4a3a; line-height: 1; margin-top: 1px; }
+.pc .op.supop { vertical-align: 0.55em; }
+.pc .op.supop sup { vertical-align: super; }
+.pc .hl { display: inline-block; white-space: nowrap; background: #f3e3c8; border: 2px solid #6b3f1d; border-radius: 4px; padding: 0 3px; }
+.pc-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 8px 0; }
+.pc-btn { font: inherit; min-height: 44px; padding: 8px 14px; border: 2px solid #6b3f1d; border-radius: 8px; background: #fffdf8; color: #6b3f1d; font-weight: 600; cursor: pointer; }
+.pc-btn:hover { background: #f3e3c8; }
+.pc-btn.primary { background: #5a3a22; border-color: #5a3a22; color: #fffcf5; }
+.pc-btn.primary:hover { background: #4a2f1b; }
+.pc-btn:focus-visible, .pc-toggles input:focus-visible { outline: 3px solid #6b3f1d; outline-offset: 2px; }
+.pc-fb { padding: 8px 12px; border-radius: 8px; margin: 8px 0; max-width: none; }
+.pc-fb:empty { display: none; }
+.pc-fb.good { background: #e7ecd5; color: #3d4f1e; border: 1px solid #6b7d3a; }
+.pc-fb.bad { background: #f6dcd5; color: #7a2418; border: 1px solid #b0503e; }
+.pc-fb.info { background: #f7e9cf; color: #6b3f12; border: 1px solid #b07a3a; }
+</style>
+<meta property="og:type" content="website">
+<meta property="og:title" content="Jon Taylor, M.Ed., Math Interventionist and AI Teaching Advocate">
+<meta property="og:description" content="How I teach students who are stuck in math, the research behind it, and 14 free tools I built with AI and checked.">
+<meta property="og:url" content="https://jontaylormed.github.io/">
+<meta property="og:image" content="https://jontaylormed.github.io/assets/art/jon-taylor.jpg">
+<link rel="icon" href="assets/art/mr-fraction.png"></head>
+<body>
+<header class="bar">
+  <div class="wrap">
+    <a class="name" href="#top">Jon Taylor</a>
+    <nav aria-label="Page">
+      <a class="sec" href="#beliefs">Beliefs</a>
+      <a class="sec" href="#tools">Tools</a>
+      <a class="sec" href="#teachers">Teachers</a>
+      <a class="sec" href="#about">About</a>
+      <a class="doc" href="https://www.linkedin.com/in/jon-taylor-m-ed-8a2293a2/" target="_blank" rel="noopener">LinkedIn</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap">
+      <div class="intro">
+        <span class="eyebrow">Grades PreK–12 · Seattle area</span>
+        <div class="who">
+          <img class="portrait" src="assets/art/jon-taylor.jpg" alt="Jon Taylor, smiling, in glasses and a dark sweater" width="104" height="104">
+          <div><h1 id="hero-title">Jon Taylor, M.Ed.</h1><p class="role">Math Interventionist and AI Teaching Advocate</p></div>
+        </div>
+        <p class="voice">Most stuck students aren't missing the rule. They're missing the picture the rule describes.</p>
+        <p>I teach math to students who have decided they aren't math people. I also build free tools, with AI, that help them see what the symbols mean, and I check every one.</p>
+      </div>
+
+      <div class="demos">
+      <section class="fx" aria-labelledby="mul-title">
+        <div class="fx-title" id="mul-title">Multiplying · the area model</div>
+        <div class="fx-areawrap" id="mul-grid"></div>
+        <div class="fx-legend" aria-hidden="true"><span><i style="background:#D85A3066"></i>B = 3/4</span><span><i style="background:#378ADD66"></i>A = 2/3</span><span><i style="background:#BA7517"></i>A of B</span></div>
+        <div class="fx-say" id="mul-say" aria-live="polite"></div>
+        <div class="fx-sum" id="mul-sum"></div>
+        <div class="fx-steps"><button class="fx-btn orange" id="mul-next" type="button"></button><button class="fx-btn ghost" id="mul-reset" type="button" hidden>Start over</button></div>
+        <p class="fx-foot">From Mr. Fraction's Factory: start with B, take A of it, count the pieces.</p>
+      </section>
+
+      <section class="fx" aria-labelledby="add-title">
+        <div class="fx-title" id="add-title">Adding · re-cut to one mould</div>
+        <div id="add-rows"></div>
+        <div class="fx-say" id="add-say" aria-live="polite"></div>
+        <div class="fx-sum" id="add-sum"></div>
+        <div class="fx-steps"><button class="fx-btn orange" id="add-next" type="button"></button><button class="fx-btn ghost" id="add-reset" type="button" hidden>Start over</button></div>
+        <p class="fx-foot">From Mr. Fraction's Factory: compare, re-cut, combine.</p>
+      </section>
+
+      <section class="pc" aria-labelledby="pc-title">
+        <header class="pc-bar">
+          <h3 id="pc-title">PEMDAS Coach</h3>
+          <div class="pc-toggles" role="group" aria-label="Visual help">
+            <label><input type="checkbox" id="pc-step" checked> Step Box</label>
+            <label><input type="checkbox" id="pc-tags" checked> PEMDAS Tags</label>
+          </div>
+        </header>
+        <p class="pc-lead">Warm-Up: Which Part First?</p>
+        <ol class="pc-lines" id="pc-lines" aria-label="Steps so far"></ol>
+        <p class="pc-math" id="pc-expr"></p>
+        <div class="pc-row" id="pc-choices" role="group" aria-label="Choose the part to do first"></div>
+        <p class="pc-fb" id="pc-fb" aria-live="polite"></p>
+        <div class="pc-row"><button class="pc-btn primary" id="pc-next" type="button">Try it yourself</button></div>
+      </section>
+      </div>
+    </div>
+  </section>
+
+  <section id="beliefs" aria-labelledby="beliefs-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">How I teach</span>
+        <h2 id="beliefs-title">Four beliefs</h2>
+        <p>Each one comes with its evidence. Tap a tag to see the source, what it found, and where it falls short.</p>
+      </div>
+
+      <div class="beliefs">
+        <article class="belief" aria-labelledby="b1">
+          <div class="label"><span class="eyebrow">Belief 1</span><h3 id="b1">See it first</h3>
+            <svg class="diagram" viewBox="0 0 230 110" role="img" aria-label="Three quarters shown three ways: as pieces, as a drawing, and on a number line">
+              <rect class="fill" x="8" y="18" width="24" height="24"/><rect class="fill" x="36" y="18" width="24" height="24"/><rect class="fill" x="8" y="46" width="24" height="24"/><rect class="paper" x="36" y="46" width="24" height="24"/>
+              <rect class="ink" x="8" y="18" width="24" height="24"/><rect class="ink" x="36" y="18" width="24" height="24"/><rect class="ink" x="8" y="46" width="24" height="24"/>
+              <path class="ink" d="M68 44 h10 m-4 -4 l4 4 l-4 4"/>
+              <rect class="fill" x="86" y="34" width="45" height="20"/><rect class="ink" x="86" y="34" width="60" height="20"/><path class="ink" d="M101 34 v20 M116 34 v20 M131 34 v20"/>
+              <path class="ink" d="M152 44 h10 m-4 -4 l4 4 l-4 4"/>
+              <path class="red" d="M168 52 h56"/><path class="red" d="M168 46 v12 M224 46 v12" style="stroke-width:2"/><circle class="redfill" cx="210" cy="52" r="4.5"/>
+              <text x="203" y="40">3/4</text>
+              <text class="soft" x="10" y="92">pieces</text><text class="soft" x="92" y="92">drawing</text><text class="soft" x="182" y="92">line</text>
+            </svg>
+          </div>
+          <div class="text">
+            <p class="voice">Pieces first. Then a drawing. Then a number line. Then the symbols.</p>
+            <p>So we build the picture first, and I connect each step to the symbols as we go, so the picture and the notation become one idea. A student who can redraw the picture on blank paper owns the structure. A student who can't has only watched me have it.</p>
+            <div class="tags">
+              <details class="tag">
+                <summary><b>Strong evidence</b> Federal practice guide, 2021</summary>
+                <div class="ev">
+                  <p>The What Works Clearinghouse guide for elementary math intervention rates two practices as strong evidence: using concrete and semi-concrete representations, connected to the symbols (28 studies), and using the number line (14 studies).</p>
+                  <p class="limit"><b>Limit:</b> written for grades K–6.</p>
+                  <p><a href="https://ies.ed.gov/ncee/WWC/PracticeGuide/26" target="_blank" rel="noopener">Read the guide</a></p>
+                </div>
+              </details>
+              <details class="tag">
+                <summary><b>Process becomes object</b> Gray and Tall, 1994</summary>
+                <div class="ev">
+                  <p>A math symbol stands for a process and an object at once. 3/4 is "divide 3 by 4" and also a number with a place on the line. Students who can only run the process are, in the authors' words, "doing a more difficult form of mathematics."</p>
+                  <p class="limit"><b>Limit:</b> a theory paper, with evidence from simple arithmetic.</p>
+                  <p><a href="https://wrap.warwick.ac.uk/20762/" target="_blank" rel="noopener">Read the abstract</a></p>
+                </div>
+              </details>
+            </div>
+          </div>
+        </article>
+
+        <article class="belief" aria-labelledby="b2">
+          <div class="label"><span class="eyebrow">Belief 2</span><h3 id="b2">Structure before numbers</h3>
+            <svg class="diagram" viewBox="0 0 230 110" role="img" aria-label="A word problem drawn as three train cars: start, change and the unknown result, with the numbers hidden">
+              <rect class="paper" x="6" y="30" width="62" height="34"/><rect class="paper" x="80" y="30" width="62" height="34"/><rect class="paper" x="154" y="30" width="68" height="34" style="stroke:var(--line);stroke-width:3"/>
+              <path class="ink" d="M68 50 h12 M142 50 h12"/>
+              <circle class="ink" cx="20" cy="70" r="5"/><circle class="ink" cx="54" cy="70" r="5"/><circle class="ink" cx="94" cy="70" r="5"/><circle class="ink" cx="128" cy="70" r="5"/><circle class="ink" cx="170" cy="70" r="5"/><circle class="ink" cx="206" cy="70" r="5"/>
+              <rect class="fill" x="27" y="40" width="20" height="14"/><rect class="fill" x="101" y="40" width="20" height="14"/>
+              <text x="182" y="53" style="font-size:16px;font-weight:700;fill:var(--line)">?</text>
+              <text class="soft" x="16" y="98">start</text><text class="soft" x="88" y="98">change</text><text class="soft" x="166" y="98">result</text>
+              <text class="soft" x="6" y="18">numbers hidden on the first read</text>
+            </svg>
+          </div>
+          <div class="text">
+            <p class="voice">Strong students see a few shapes over and over. Struggling students see every problem as a stranger.</p>
+            <p>So I teach the shapes: a change, a comparison, equal groups, a rate, parts of a whole. In my tools the numbers are hidden on the first read, because a mind busy grabbing numbers has no room left to notice the story. Worked examples come first and fade as students take over. Working memory is small, and every design choice either spends it on the math or wastes it.</p>
+            <div class="tags">
+              <details class="tag">
+                <summary><b>Large effects</b> 21 studies, 3,408 students</summary>
+                <div class="ev">
+                  <p>A meta-analysis of schema instruction (teaching the structure of a problem type) found an effect size of g = 1.57 on problem solving and 1.09 on transfer problems. Peltier and Vannest, <i>Review of Educational Research</i>, 2017.</p>
+                  <p class="limit"><b>Limit:</b> the studies are elementary. My Word Express site serves grades 6–12.</p>
+                  <p><a href="https://eric.ed.gov/?id=EJ1153429" target="_blank" rel="noopener">Read the record</a></p>
+                </div>
+              </details>
+              <details class="tag">
+                <summary><b>Strong evidence</b> Federal practice guides, 2009 and 2021</summary>
+                <div class="ev">
+                  <p>Both guides rate teaching word problems by their underlying structure as strong evidence. The 2021 guide also recommends easy numbers when a new idea is introduced, and worked examples with steps removed for students to fill in.</p>
+                  <p class="limit"><b>Limit:</b> written for elementary and middle school intervention.</p>
+                  <p><a href="https://ies.ed.gov/ncee/wwc/PracticeGuide/2" target="_blank" rel="noopener">2009 guide</a> · <a href="https://ies.ed.gov/ncee/WWC/PracticeGuide/26" target="_blank" rel="noopener">2021 guide</a></p>
+                </div>
+              </details>
+              <details class="tag">
+                <summary><b>Fade the examples</b> Renkl and Atkinson, 2003</summary>
+                <div class="ev">
+                  <p>Worked examples are very effective early in learning. Later, solving problems works better. The fix is to fade from one to the other, step by step.</p>
+                  <p class="limit"><b>Limit:</b> a review of cognitive load research, not a single trial.</p>
+                  <p><a href="https://asu.elsevierpure.com/en/publications/structuring-the-transition-from-example-study-to-problem-solving--2" target="_blank" rel="noopener">Read the abstract</a></p>
+                </div>
+              </details>
+            </div>
+          </div>
+        </article>
+
+        <article class="belief" aria-labelledby="b3">
+          <div class="label"><span class="eyebrow">Belief 3</span><h3 id="b3">No one feels remedial</h3>
+            <svg class="diagram" viewBox="0 0 230 110" role="img" aria-label="Two tracks running side by side to the same goal: the grade-level class, and extra support beside it">
+              <path class="ink" d="M10 38 H200" style="stroke-width:3"/><path class="red" d="M10 64 H200" style="stroke-dasharray:10 6"/>
+              <path class="ink" d="M200 24 v54"/><path class="redfill" d="M200 24 l20 7 l-20 7 z"/>
+              <text x="10" y="28">grade-level class</text><text x="10" y="84" style="fill:var(--line)">support beside it</text>
+              <text class="soft" x="150" y="100">same goal</text>
+            </svg>
+          </div>
+          <div class="text">
+            <p class="voice">A worksheet two grades down says it louder than any label.</p>
+            <p>Students who have been sorted know it in a second. So I aim for grade-level math with more time and support beside it, not easier math instead of it. My tools never show a grade level. Help is a longer route, never a younger one, and progress is described, never graded.</p>
+            <div class="tags">
+              <details class="tag">
+                <summary><b>Support beside, not instead</b> Chicago double-dose algebra</summary>
+                <div class="ev">
+                  <p>Ninth graders below the national median took two periods of algebra instead of one. Years later, graduation rates were 17% higher and college enrollment 30% higher (relative increases). Cortes, Goodman and Nomi.</p>
+                  <p class="limit"><b>Limit:</b> the extra class also grouped students by score. A University of Chicago follow-up credits more demanding instruction, not the grouping itself.</p>
+                  <p><a href="https://www.educationnext.org/increasing-instructional-time-for-algebra-boosts-student-performance-and-graduation-rates/" target="_blank" rel="noopener">Read the summary</a></p>
+                </div>
+              </details>
+              <details class="tag">
+                <summary><b>Accelerate, don't remediate</b> TNTP and Zearn, 2021</summary>
+                <div class="ev">
+                  <p>Grade 3–5 students kept on grade-level work finished 27% more grade-level lessons and struggled about half as often as students sent back to earlier material.</p>
+                  <p class="limit"><b>Limit:</b> not a randomized trial, co-sponsored by a curriculum company, and it measured only two things.</p>
+                  <p><a href="https://tntp.org/publication/accelerate-dont-remediate/" target="_blank" rel="noopener">Read the report page</a></p>
+                </div>
+              </details>
+              <details class="tag">
+                <summary><b>500 hours</b> TNTP, 2018</summary>
+                <div class="ev">
+                  <p>Following nearly 4,000 students, TNTP found they spent more than 500 hours a school year on assignments that weren't appropriate for their grade.</p>
+                  <p class="limit"><b>Limit:</b> five school systems, observational.</p>
+                  <p><a href="https://tntp.org/publication/the-opportunity-myth/" target="_blank" rel="noopener">Read The Opportunity Myth</a></p>
+                </div>
+              </details>
+            </div>
+          </div>
+        </article>
+
+        <article class="belief" aria-labelledby="b4">
+          <div class="label"><span class="eyebrow">Belief 4</span><h3 id="b4">Check every claim</h3>
+            <svg class="diagram" viewBox="0 0 230 110" role="img" aria-label="A checklist: the claim, its source, and its limit, each checked off">
+              <path class="ink" d="M10 30 H220 M10 60 H220 M10 90 H220" style="stroke:var(--rule);stroke-width:1.5"/>
+              <text x="40" y="24">the claim</text><text x="40" y="54">its source, opened</text><text x="40" y="84">where it falls short</text>
+              <path class="red" d="M14 18 l6 6 l12 -14"/><path class="red" d="M14 48 l6 6 l12 -14"/><path class="red" d="M14 78 l6 6 l12 -14"/>
+            </svg>
+          </div>
+          <div class="text">
+            <p class="voice">AI is fast and sure of itself. Is it right? Sometimes.</p>
+            <p>So every tool I build checks its own math, and every claim I make about teaching names its source, including the ones on this page. If I can't find the source, the claim comes out. That's why these tags say where each study falls short, not just what it found.</p>
+            <div class="tags">
+              <details class="tag">
+                <summary><b>Why I check</b> Learning styles, 2008</summary>
+                <div class="ev">
+                  <p>A popular idea that doesn't hold up. A review of the research found "no adequate evidence base" for teaching to students' learning styles. Pashler, McDaniel, Rohrer and Bjork.</p>
+                  <p class="limit"><b>Limit:</b> the authors note that not every version of the idea has been tested.</p>
+                  <p><a href="https://digitalcommons.usf.edu/psy_facpub/1765/" target="_blank" rel="noopener">Read the abstract</a></p>
+                </div>
+              </details>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="tools" aria-labelledby="tools-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Proof</span>
+        <h2 id="tools-title">The tools, on a grade line</h2>
+        <p>Free, built on my own time with AI, and checked by me. Above each tool, a number line from preschool to grade 12 shows the grades it serves. The numbered marks show which of my four beliefs each tool puts into practice, and the same numbers on a screenshot point to where you can see it.</p>
+        <ul class="legend" aria-label="The four beliefs">
+          <li><span class="bm">1</span>See it first</li>
+          <li><span class="bm">2</span>Structure before numbers</li>
+          <li><span class="bm">3</span>No one feels remedial</li>
+          <li><span class="bm">4</span>Check every claim</li>
+        </ul>
+      </div>
+
+      <div class="gl" role="list">
+
+        <div class="tool noshot" role="listitem">
+          <div class="gline" data-from="-1" data-to="3" aria-hidden="true"></div>
+          <div class="head"><h3>Ages 4–9: where I'm building next</h3><span class="grades">PreK–3</span><span class="status">Try it here</span></div>
+          <p>My tools start at grade 3. For younger children, "see it first" starts with a path you can walk. Step along it and watch: each square is the same size, so the path is already a number line. Counting squares becomes counting distance, which is exactly what a number line asks a child to see.</p>
+          <ul class="ev-list"><li><span class="bm">1</span><span><b>See it first.</b> The path is a number line a child can play on before they ever see one on paper.</span></li></ul>
+          <div class="path" aria-labelledby="path-status">
+            <div class="squares" id="path-squares"></div>
+            <div class="under" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span></div>
+            <p id="path-status" aria-live="polite"></p>
+            <div class="row" style="display:flex;gap:.6rem;flex-wrap:wrap">
+              <button class="btn" id="path-1" type="button">Move 1</button>
+              <button class="btn" id="path-2" type="button">Move 2</button>
+              <button class="btn ghost" id="path-0" type="button">Start over</button>
+            </div>
+          </div>
+          <details class="tag">
+            <summary><b>Why a path</b> Siegler and Ramani, 2008</summary>
+            <div class="ev">
+              <p>Low-income preschoolers played a numbered board game like this one for four 15-minute sessions. Compared with children who played the same game with colors, they ordered numbers and placed them on a number line more accurately. The What Works Clearinghouse rates the study as meeting its standards without reservations.</p>
+              <p class="limit"><b>Limit:</b> that experiment had 36 children.</p>
+              <p><a href="https://ies.ed.gov/ncee/wwc/study/73675" target="_blank" rel="noopener">Read the review</a></p>
+            </div>
+          </details>
+        </div>
+
+        <div class="tool" role="listitem">
+          <div class="gline" data-from="3" data-to="7" aria-hidden="true"></div>
+          <div class="head"><h3><a href="https://jontaylormed.github.io/MrFractionFactory/" target="_blank" rel="noopener">Mr. Fraction's Factory</a></h3><span class="grades">Grades 3–7</span><span class="status live">Live</span></div>
+          <p>A factory that produces fractions. Five stations teach fractions, decimals and percents as one number written three ways, with Mr. Fraction guiding every step. Students shade pieces, run the operations, and convert between forms. It's one dyslexia-friendly file that runs on any school laptop, with no logins and nothing stored.</p>
+          <ul class="ev-list">
+            <li><span class="bm">1</span><span><b>See it first.</b> To add fractions, students compare, re-cut and combine on screen. They multiply on an area model, and the Converter shows a pie, a number line and a percent bar side by side.</span></li>
+            <li><span class="bm">2</span><span><b>Structure before numbers.</b> Every station runs on one idea: a fraction is a division. Run it and you get the decimal.</span></li>
+            <li><span class="bm">3</span><span><b>No one feels remedial.</b> Help with division sits inside the stations, not in a separate room. A student opens it when they need it, and it hands them back where they left off. A Reading &amp; Access panel adjusts the text for every reader.</span></li>
+          </ul>
+          <figure class="shot"><img class="screen" src="assets/shots/factory.jpg" alt="The Fraction Factory home screen: Mr. Fraction beside a cartoon factory, with five stations to choose from and a Reading and Access button" width="960" height="600" loading="lazy"><span class="pin" style="left:81%;top:9%">3</span><img class="char" src="assets/art/mr-fraction.png" alt="" width="74" height="87"><figcaption>The Factory floor</figcaption></figure>
+        </div>
+
+        <div class="tool" role="listitem">
+          <div class="gline" data-from="4" data-to="6" aria-hidden="true"></div>
+          <div class="head"><h3><a href="https://jontaylormed.github.io/prime-vault/" target="_blank" rel="noopener">Operation Prime Vault</a></h3><span class="grades">Grades 4–6</span><span class="status live">Live</span></div>
+          <p>A bank-security mission about factors and primes. Students find factors with dot grids, test divisibility rules, sort primes from composites, search a prime database, and then build a vault key by multiplying two 3-digit primes. The tool says plainly that a key this small could be cracked by a computer, and that real keys use primes hundreds of digits long.</p>
+          <ul class="ev-list">
+            <li><span class="bm">1</span><span><b>See it first.</b> Each number starts as a set of dots beside its factor pairs, so students see that 12 can be grouped as 3 × 4 or 2 × 6, while 5 only pairs as 1 × 5.</span></li>
+            <li><span class="bm">2</span><span><b>Structure before numbers.</b> Factor pairs come first, then the divisibility rules that find factors quickly, then what makes a number prime.</span></li>
+            <li><span class="bm">4</span><span><b>Check every claim.</b> The mission checks each prime a student chooses and lists the factors of any number that isn't prime. A checks page runs 99 checks against a sieve of Eratosthenes and direct division.</span></li>
+          </ul>
+          <figure class="shot"><img class="screen" src="assets/shots/vault.jpg" alt="Operation Prime Vault: a mission briefing with tabs for factors, divisibility, prime numbers, a prime database and the vault mission" width="960" height="600" loading="lazy"><figcaption>Five modules, from factors to the vault</figcaption></figure>
+        </div>
+
+        <div class="tool" role="listitem">
+          <div class="gline" data-from="4" data-to="7" aria-hidden="true"></div>
+          <div class="head"><h3><a href="https://jontaylormed.github.io/customary-metric-units/" target="_blank" rel="noopener">Customary vs. Metric Units</a></h3><span class="grades">Grades 4–7</span><span class="status live">Live</span></div>
+          <p>A hands-on lesson on measurement. Students pour liquids to compare volumes, pile real-world objects on a balance, convert length, capacity, mass and temperature with a live converter, and test themselves with a quiz.</p>
+          <ul class="ev-list">
+            <li><span class="bm">1</span><span><b>See it first.</b> Students pour and weigh before they convert. The labs show how big a cup or a kilogram is before the converter gives a number.</span></li>
+            <li><span class="bm">2</span><span><b>Structure before numbers.</b> Customary and metric sit side by side the same way every time, and every label names its system and unit, so color is never the only cue.</span></li>
+            <li><span class="bm">4</span><span><b>Check every claim.</b> A rounded value is marked ≈ and an exact one is marked exact. A checks page tests every number on the page against exact definitions, such as 1 in = 2.54 cm: 215 checks.</span></li>
+          </ul>
+          <figure class="shot"><img class="screen" src="assets/shots/measurement.jpg" alt="Customary vs. Metric Units: a quick reference guide of length, capacity and weight conversions, with tabs for the liquid lab, mass lab, converter and quiz" width="960" height="600" loading="lazy"><span class="pin" style="left:44%;top:20%">1</span><span class="pin" style="left:69%;top:37%">2</span><figcaption>Quick reference, labs and converter</figcaption></figure>
+        </div>
+
+        <div class="tool" role="listitem">
+          <div class="gline" data-from="4" data-to="11" aria-hidden="true"></div>
+          <div class="head"><h3><a href="https://jontaylormed.github.io/MrFractionMiningOperation/" target="_blank" rel="noopener">Mr. Fraction's Mining Operation</a></h3><span class="grades">Grade 4 to algebra</span><span class="status live">Live</span></div>
+          <p>A mine where numbers and expressions are ore. Students break 72 into its primes on the top layer and x² − 5x + 6 into its factors further down. Then they run it backward in the forge, where the metals they pour into a mold must make one exact object.</p>
+          <ul class="ev-list">
+            <li><span class="bm">1</span><span><b>See it first.</b> In the forge, an area model shows the factors multiplying back into the expression.</span></li>
+            <li><span class="bm">2</span><span><b>Structure before numbers.</b> Each layer is a kind of seam: plain numbers, a shared factor, two-term ore, trinomials. Factoring 72 and factoring x² − 5x + 6 are the same act.</span></li>
+            <li><span class="bm">3</span><span><b>No one feels remedial.</b> "Go as deep as you like. You never have to break anything to descend."</span></li>
+            <li><span class="bm">4</span><span><b>Check every claim.</b> There are no marks. The rock comes apart or it doesn't, and a casting comes out sound or scrap, naming the term that missed. 46,525 automated checks stand behind it.</span></li>
+          </ul>
+          <figure class="shot"><img class="screen" src="assets/shots/mining.jpg" alt="Inside the mine: the shaft lists layers from gravel (plain numbers) down to seam rock, twin beds and trinomials, beside a rock face with ore to break" width="960" height="600" loading="lazy"><span class="pin" style="left:23%;top:31%">3</span><span class="pin" style="left:23%;top:66%">2</span><img class="char miner" src="assets/art/mr-factor.webp" alt="" width="96" height="86"><figcaption>Layer 1: plain numbers. Further down: expressions.</figcaption></figure>
+        </div>
+
+        <div class="tool" role="listitem">
+          <div class="gline" data-from="5" data-to="8" aria-hidden="true"></div>
+          <div class="head"><h3><a href="https://jontaylormed.github.io/pemdas-coach/" target="_blank" rel="noopener">PEMDAS Coach</a></h3><span class="grades">Grades 5–8</span><span class="status live">Live</span></div>
+          <p>A coach for order of operations, for grades 5–8 and older students reviewing before algebra. Students work through leveled lessons, type their own expressions, get problems, find mistakes, and create their own.</p>
+          <ul class="ev-list">
+            <li><span class="bm">2</span><span><b>Structure before numbers.</b> The Warm-Up asks which part comes first before any arithmetic, and the Step Box and PEMDAS Tags label each part of the expression.</span></li>
+            <li><span class="bm">3</span><span><b>No one feels remedial.</b> Levels are named by topic, not grade, and a link can start a student at any level.</span></li>
+            <li><span class="bm">4</span><span><b>Check every claim.</b> The coach checks every line a student writes, and "Find the Mistake" makes students the checkers. A test page checks the coach: 71 engine tests.</span></li>
+          </ul>
+          <figure class="shot"><img class="screen" src="assets/shots/pemdas.jpg" alt="The PEMDAS Coach menu: level 1 lesson, type my own expression, give me a problem, find the mistake, create, and a warm-up called Which Part First" width="960" height="600" loading="lazy"><span class="pin" style="left:35%;top:44%">4</span><span class="pin" style="left:42%;top:61%">2</span><figcaption>Find the Mistake, and a warm-up on order</figcaption></figure>
+        </div>
+
+        <div class="tool" role="listitem">
+          <div class="gline" data-from="6" data-to="12" aria-hidden="true"></div>
+          <div class="head"><h3><a href="https://jontaylormed.github.io/MrFractionWordExpress/" target="_blank" rel="noopener">Mr. Fraction's Word Problem Express</a></h3><span class="grades">Grades 6–12</span><span class="status live">Live</span></div>
+          <p>A railway with one line for each kind of word problem. Students read a problem with the numbers hidden, decide which situation it describes, build a picture of it, commit to an estimate, then solve and check. There are 37 problems, each in four number sets, so a second ride brings new numbers.</p>
+          <ul class="ev-list">
+            <li><span class="bm">1</span><span><b>See it first.</b> Students build a bar model of every problem before any arithmetic, and their estimate is a range they drag on a number line.</span></li>
+            <li><span class="bm">2</span><span><b>Structure before numbers.</b> Every problem is one of five situations: change, compare, equal groups, ratio and rate, or part and whole. The numbers stay hidden on the first read.</span></li>
+            <li><span class="bm">3</span><span><b>No one feels remedial.</b> "Start anywhere you like. Nothing on this railway is locked." Support is a longer route, never a lower grade, and nothing is scored.</span></li>
+            <li><span class="bm">4</span><span><b>Check every claim.</b> Students check their answer against their own estimate, then work out which mistake produced someone else's wrong answer.</span></li>
+          </ul>
+          <figure class="shot"><img class="screen" src="assets/shots/wordexpress.jpg" alt="Word Problem Express: 'Where are you going?', a note that nothing on the railway is locked, and an explanation of the five situations every word problem describes" width="960" height="600" loading="lazy"><span class="pin" style="left:41%;top:35%">3</span><span class="pin" style="left:24%;top:48%">2</span><img class="char" src="assets/art/conductor.png" alt="" width="74" height="87"><figcaption>Five lines, one for each kind of word problem</figcaption></figure>
+        </div>
+
+        <div class="tool" role="listitem">
+          <div class="gline" data-from="6" data-to="12" aria-hidden="true"></div>
+          <div class="head"><h3><a href="https://jontaylormed.github.io/data-coach/" target="_blank" rel="noopener">Data Coach</a></h3><span class="grades">Grades 6–12</span><span class="status live">Live</span></div>
+          <p>A coach for statistics. Younger students start with kinds of data and center; older students go on to spread, box plots and outliers. Students make a data set, such as 20 flips of a fair coin, then tally it, build tables and draw bar graphs, dot plots, histograms, stem-and-leaf plots and box plots.</p>
+          <ul class="ev-list">
+            <li><span class="bm">1</span><span><b>See it first.</b> The Lab comes first: students make data, then draw it, before the lessons name the ideas.</span></li>
+            <li><span class="bm">2</span><span><b>Structure before numbers.</b> Students decide which displays and which measures fit a kind of data, and say what's wrong with a display that doesn't fit.</span></li>
+            <li><span class="bm">4</span><span><b>Check every claim.</b> Each measure is guessed before it's found, and a right answer is never called wrong. A test page runs 60 tests and checks 2,070 random data sets.</span></li>
+          </ul>
+          <figure class="shot"><img class="screen" src="assets/shots/datacoach.jpg" alt="The Data Coach lab: flip a fair coin 20 times, then tally it, build the table, and draw a bar graph, pie chart, dot plot, histogram, stem-and-leaf plot, box plot or line graph" width="960" height="600" loading="lazy"><span class="pin" style="left:30%;top:11%">1</span><figcaption>Make the data, then draw it</figcaption></figure>
+        </div>
+
+        <div class="tool" role="listitem">
+          <div class="gline" data-from="7" data-to="10" aria-hidden="true"></div>
+          <div class="head"><h3><a href="https://jontaylormed.github.io/comparing-percentages/" target="_blank" rel="noopener">Comparing Percentages with Real Data</a></h3><span class="grades">Grades 7–10</span><span class="status live">Live</span></div>
+          <p>A lesson built on the Census Bureau's American Community Survey: an estimated 254,278 people born outside the U.S. who lived in Seattle during 2017–2021, in three groups by when they came. Students meet the people first, then learn when to subtract percentages, when to divide them, and why one percentage can't describe a whole group.</p>
+          <ul class="ev-list">
+            <li><span class="bm">1</span><span><b>See it first.</b> Students look at the data, with no math, before they compare anything, and every comparison has a chart beside it.</span></li>
+            <li><span class="bm">2</span><span><b>Structure before numbers.</b> Before calculating, students decide what kind of comparison a question needs: subtract for a gap in percentage points, or divide for "how many times bigger."</span></li>
+            <li><span class="bm">4</span><span><b>Check every claim.</b> Every figure comes from one Census table, and the lesson shows the fine print: one group's median income has a margin of error of ±$11,184, so it may not truly be higher than another's. A checks page runs 86 checks.</span></li>
+          </ul>
+          <figure class="shot"><img class="screen" src="assets/shots/percentages.jpg" alt="The percentages lesson opening: 254,278 real people. Who are they? Three groups of Seattle-area immigrants by when they arrived" width="960" height="600" loading="lazy"><span class="pin" style="left:18%;top:62%">1</span><figcaption>"254,278 real people. Who are they?"</figcaption></figure>
+        </div>
+
+        <div class="tool" role="listitem">
+          <div class="gline" data-from="8" data-to="10" aria-hidden="true"></div>
+          <div class="head"><h3><a href="https://jontaylormed.github.io/geo-notes/" target="_blank" rel="noopener">Geometric Interactive Notes</a></h3><span class="grades">Grades 8–10</span><span class="status live">Live</span></div>
+          <p>Interactive notes for geometry. Each level has a lesson, an explore activity and algebra connections, with bridges between levels, from lines, segments, rays and planes through angles, parallel lines and transversals.</p>
+          <ul class="ev-list">
+            <li><span class="bm">1</span><span><b>See it first.</b> Every idea starts on a diagram the student can move, before it appears as notation.</span></li>
+            <li><span class="bm">3</span><span><b>No one feels remedial.</b> Levels are named by topic, not grade, and any level, bridge or mode can be opened from the menu.</span></li>
+            <li><span class="bm">4</span><span><b>Check every claim.</b> A right answer in the wrong case gets "Almost," with the fix, so notation is taught without calling the math wrong. A test page runs 430 tests.</span></li>
+          </ul>
+          <figure class="shot"><img class="screen" src="assets/shots/geonotes.jpg" alt="Geometric Interactive Notes: levels for lines, segments, rays and planes and for angles, each with a lesson, explore and algebra connections, and a bridge between them" width="960" height="600" loading="lazy"><span class="pin" style="left:36%;top:35%">1</span><figcaption>Lesson, explore, algebra connections</figcaption></figure>
+        </div>
+
+        <div class="tool" role="listitem">
+          <div class="gline" data-from="9" data-to="12" aria-hidden="true"></div>
+          <div class="head"><h3><a href="https://jontaylormed.github.io/counts-vs-rates/" target="_blank" rel="noopener">Math with real local data</a></h3><span class="grades">Grades 9–12</span><span class="status live">Live</span></div>
+          <p>A five-step, 45-minute lesson built on the January 2024 Point-in-Time counts of people experiencing homelessness in King County and five other places. Students meet the data, verify it, organize it, analyze it, and reflect on what the numbers can and can't tell them.</p>
+          <ul class="ev-list">
+            <li><span class="bm">2</span><span><b>Structure before numbers.</b> Students commit to an answer from the raw counts first. Then they build the rate themselves and see whether the ranking changes.</span></li>
+            <li><span class="bm">4</span><span><b>Check every claim.</b> Students find each count in the original government report before they use it, and the lesson names the exact row and column. A checks page runs 120 checks.</span></li>
+          </ul>
+          <figure class="shot"><img class="screen" src="assets/shots/kingcounty.jpg" alt="The real-data lesson's first step, Meet the data: a table of 2024 Point-in-Time counts for six places, with its source, and the five steps across the top" width="960" height="600" loading="lazy"><span class="pin" style="left:32%;top:8%">4</span><span class="pin" style="left:46%;top:84%">4</span><span class="pin" style="left:42%;top:91%">2</span><figcaption>Step 1 of 5: meet the data</figcaption></figure>
+        </div>
+
+        <div class="tool" role="listitem">
+          <div class="gline" data-from="9" data-to="12" aria-hidden="true"></div>
+          <div class="head"><h3><a href="https://jontaylormed.github.io/unit-circle-protocol/" target="_blank" rel="noopener">The Unit Circle Protocol</a></h3><span class="grades">Grades 9–12</span><span class="status live">Live</span></div>
+          <p>A trigonometry suite styled as a mission briefing, for geometry through precalculus. Students explore the unit circle, radians and triangle morphing, then navigate with trig and practice, and finish with a report of what they did.</p>
+          <ul class="ev-list">
+            <li><span class="bm">1</span><span><b>See it first.</b> Students drag a point around the circle, and sine and cosine appear as the triangle's height and width. Three explorers like this one come first in the mission list.</span></li>
+            <li><span class="bm">2</span><span><b>Structure before numbers.</b> At a special angle the values come out exact: at 30°, the point is (√3/2, 1/2). Triangle Morphing shows that the side ratios belong to the angle, so the exact values have a reason.</span></li>
+            <li><span class="bm">3</span><span><b>No one feels remedial.</b> A name is optional, and the report lists what a student did, with no grades, percentages or judging lines.</span></li>
+            <li><span class="bm">4</span><span><b>Check every claim.</b> The explorer names the quadrant and each value's sign, and an angle on an axis is shown as being in no quadrant. Every equivalent exact form of a right answer is accepted. A checks page runs 552 checks.</span></li>
+          </ul>
+          <figure class="shot"><img class="screen" src="assets/shots/unitcircle.jpg" alt="The Unit Circle Explorer at 30 degrees: the point on the circle with its sine and cosine drawn as the triangle's height and width, and a panel showing sin 1/2, cos root 3 over 2, tan 1 over root 3, the point (root 3 over 2, 1/2), and quadrant I with all three values positive" width="960" height="600" loading="lazy"><span class="pin" style="left:44%;top:29%">1</span><span class="pin" style="left:79%;top:30%">2</span><span class="pin" style="left:79%;top:56%">4</span><figcaption>The Unit Circle Explorer at 30°</figcaption></figure>
+        </div>
+
+        <div class="tool" role="listitem">
+          <div class="gline" data-from="10" data-to="12" aria-hidden="true"></div>
+          <div class="head"><h3><a href="https://jontaylormed.github.io/math-coaster/" target="_blank" rel="noopener">Math Coaster</a></h3><span class="grades">Algebra II</span><span class="status live">Live</span></div>
+          <p>Build a roller coaster with equations. Students design a 2D track from pieces of functions, such as a line for a ramp, a parabola for a hill and a sine wave for a wave section, then launch a car and watch it ride. A synthetic division explorer helps them find where a polynomial track meets the ground.</p>
+          <ul class="ev-list">
+            <li><span class="bm">1</span><span><b>See it first.</b> Every equation becomes a piece of track right away, and a car rides it. The division explorer shows p(r) on the graph next to the remainder it matches.</span></li>
+            <li><span class="bm">2</span><span><b>Structure before numbers.</b> A track is a piecewise function. Students plan each piece's domain and where it starts and ends before they tune the numbers.</span></li>
+            <li><span class="bm">3</span><span><b>No one feels remedial.</b> There are no scores or grades. Students build, test and fix.</span></li>
+            <li><span class="bm">4</span><span><b>Check every claim.</b> The builder checks every join and says "continuous" or "discontinuous at x = …", and the remainder and p(r) sit side by side so students see the Remainder Theorem hold. A checks page runs 98 checks.</span></li>
+          </ul>
+          <figure class="shot"><img class="screen" src="assets/shots/coaster.jpg" alt="Math Coaster: Build a Roller Coaster with Equations, with buttons to start building and to explore synthetic division" width="960" height="600" loading="lazy"><figcaption>Start building, or explore synthetic division</figcaption></figure>
+        </div>
+
+        <div class="tool" role="listitem">
+          <div class="gline" data-from="11" data-to="12" aria-hidden="true"></div>
+          <div class="head"><h3><a href="https://jontaylormed.github.io/calculus-coach/" target="_blank" rel="noopener">Calculus Coach</a></h3><span class="grades">Grades 11–12</span><span class="status live">Live</span></div>
+          <p>A step-by-step coach for a first calculus course, such as AP Calculus AB, from limits through the chain rule, trig, exponentials and L'Hôpital's rule, with series topics from a second course.</p>
+          <ul class="ev-list">
+            <li><span class="bm">1</span><span><b>See it first.</b> The Slope Lab draws the tangent and secant on the curve, with the slope graph underneath.</span></li>
+            <li><span class="bm">3</span><span><b>No one feels remedial.</b> Levels are named by topic, not grade, and any level can be opened from the menu.</span></li>
+            <li><span class="bm">4</span><span><b>Check every claim.</b> When the coach can't be sure a line is right, it says it can't check that line. A wrong line that matches a known mistake gets the mistake's name. A test page runs 87 engine tests.</span></li>
+          </ul>
+          <figure class="shot"><img class="screen" src="assets/shots/calculus.jpg" alt="The Calculus Coach menu: levels named by topic, from limits and the limit definition through the power, product, quotient and chain rules to L'Hopital's rule" width="960" height="600" loading="lazy"><span class="pin" style="left:34%;top:17%">3</span><figcaption>Levels named by topic, not grade</figcaption></figure>
+        </div>
+
+        <div class="tool" role="listitem">
+          <div class="gline" data-from="6" data-to="12" data-teacher="1" aria-hidden="true"></div>
+          <div class="head"><h3><a href="https://jontaylormed.github.io/diagram-designer/" target="_blank" rel="noopener">Geometry Diagram Designer</a></h3><span class="grades">For teachers</span><span class="status live">Live</span></div>
+          <p>A tool for math teachers who make their own geometry materials. Teachers start from a triangle, quadrilateral, angle or circle, draw and label it, and download a clean picture for a worksheet, a projector or print. Students never open it; they see the pictures it makes.</p>
+          <ul class="ev-list">
+            <li><span class="bm">4</span><span><b>Check every claim.</b> When a mark claims something the drawing doesn't show, like matching tick marks on segments of different lengths, the designer says so in one plain sentence and labels the picture "Not drawn to scale." A test page runs 230 tests.</span></li>          </ul>
+          <figure class="shot"><img class="screen" src="assets/shots/designer.jpg" alt="The Geometry Diagram Designer: start with a triangle, quadrilateral, parallel lines, angle or circle, draw tools, and download options for a projector or printing" width="960" height="600" loading="lazy"><figcaption>A teacher tool for clean, honest diagrams</figcaption></figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="ai-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Building with AI</span>
+        <h2 id="ai-title">How I check what AI builds</h2>
+        <p>AI writes most of the code. I decide what it's for, and I don't trust it until the checks pass.</p>
+      </div>
+      <div class="checks">
+        <div><h3>Tests that run the math</h3><p>Mining Operation runs 46,525 automated checks against 114 rules. Most rules were written after a real mistake, so the same mistake can't come back quietly.</p></div>
+        <div><h3>No answer leaks</h3><p>A picture may show what the problem gives, never what the student has to work out. A scan checks every screen before the student answers.</p></div>
+        <div><h3>Never mark a right answer wrong</h3><p>My coaches say "I can't check this line" before they risk telling a student a correct step is wrong.</p></div>
+        <div><h3>Claims need sources</h3><p>I removed a research claim from my own design notes because nobody had read the study behind it. A claim comes back only with its source.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="ai-coaching" aria-labelledby="aicoach-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">AI for teachers</span>
+        <h2 id="aicoach-title">Coaching teachers on AI</h2>
+      </div>
+      <div class="plain">
+        <p class="voice">Teachers don't need to become programmers. They need one tool that works in their own classroom, and the habit of checking it.</p>
+        <p>In my coaching sessions, teachers build something small for a lesson they'll teach next week, the same way I build mine. They describe what students should see, let AI write the code, and then check every number, label and sentence before a student sees it. This is already happening in my department. Our geometry teachers use my Diagram Designer, and they used it to make the diagrams for their final exams. Last spring I presented vibe coding, which means building a working tool by describing it in plain language, to my colleagues at a department meeting.</p>
+        <p><b>What teachers take away:</b></p>
+        <ul>
+          <li>A working tool for one real lesson, built during the session.</li>
+          <li>A simple routine for checking what AI makes: the math, the labels, the reading level, and how it sounds to a student who is struggling.</li>
+          <li>A clear sense of what AI gets wrong, and when not to use it.</li>
+          <li>Ground rules that protect students: no names or student data in a prompt, and nothing a student sees goes unchecked.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="teachers" aria-labelledby="teachers-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Working with schools</span>
+        <h2 id="teachers-title">How I support teachers</h2>
+      </div>
+      <div class="plain">
+        <p class="voice">Teachers change their practice the way students do: by practice, over time, with someone beside them.</p>
+        <ul>
+          <li><b>The Fraction Sense Workshop.</b> Sixty minutes, five stations, and free tools to take back to class the next day.</li>
+          <li><b>Coaching after the workshop,</b> because one day is a start, not the change.</li>
+          <li><b>Support in tiers:</b> clear, explicit instruction for everyone, and more time and targeted help beside it for the students who need it.</li>
+        </ul>
+        <p>I've co-led a classroom team of 12 support teachers, helped a math department develop its standards, and worked with education departments in China on outdoor education standards and programs that served over 50,000 students. Next, I want to help schools and districts do this work at scale.</p>
+        <div class="tags">
+          <details class="tag">
+            <summary><b>Coaching works, with limits</b> Kraft, Blazar and Hogan, 2018</summary>
+            <div class="ev">
+              <p>Across 60 studies with causal designs, coaching improved teachers' instruction by 0.49 standard deviations and student achievement by 0.18.</p>
+              <p class="limit"><b>Limit:</b> much of the evidence is literacy coaching, and large programs got only a fraction of the effect of small ones.</p>
+              <p><a href="https://annenberg.brown.edu/publications/effect-teacher-coaching-instruction-and-achievement-meta-analysis-causal-evidence" target="_blank" rel="noopener">Read the abstract</a></p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" aria-labelledby="about-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">About</span>
+        <h2 id="about-title">Jon Taylor, M.Ed.</h2>
+      </div>
+      <div class="about-grid">
+        <img src="assets/art/jon-taylor.jpg" alt="Jon Taylor" width="640" height="640" loading="lazy">
+        <div class="plain">
+          <p class="voice">What does a student of poetry and ancient Athens have to do with fractions? More than you'd think. Both ask the same question: what is this, really, under the words?</p>
+          <p>I studied English and philosophy before I taught a math class, and I still teach like a philosophy student. I start with the question, and I let the student find the answer. Then I came to math, earned an M.Ed. in secondary math education, and found the students I most wanted to teach: the ones who had decided long ago that math wasn't for them.</p>
+          <p>For more than 18 years I've taught middle and high school math and STEM, much of it with neurodiverse students and students with learning differences. Today I'm a program and curriculum specialist and math lab instructor. I write and scope curriculum from middle school math through algebra, geometry, precalculus, calculus and statistics, I advise students on the path to college, and I coach FIRST LEGO League robotics.</p>
+          <p>I build tools on my own time. AI writes most of the code. I decide what each tool teaches, how it feels to a student who has been struggling, and whether its math is right.</p>
+        </div>
+      </div>
+
+      <ol class="timeline" aria-label="Experience and education">
+        <li><span class="when">2019 – now</span><div><b>Program and curriculum specialist, math lab instructor</b><p>Curriculum for a neurodiverse student body, from middle school math through calculus and statistics. Student advising, a summer animation program, and FIRST LEGO League robotics.</p></div></li>
+        <li><span class="when">2015 – 2019</span><div><b>Math, science and technology instructor, kindergarten to adult</b><p>One-on-one and small-group lessons in math, biology, geology, physics and Python. Started a robotics club that helped found a maker space.</p></div></li>
+        <li><span class="when">2014 – 2015</span><div><b>7th and 8th grade lead teacher</b><p>An integrated class of about 30 neurodiverse and neurotypical learners, taught with a team of 12 support teachers. I taught math through role-playing games and hands-on experiments.</p></div></li>
+        <li><span class="when">2011 – 2020</span><div><b>Chief product officer, Campfire International, China</b><p>Alongside teaching: designed and built summer camps, trained more than 500 staff, and ran outdoor education programs for public and private schools that served over 50,000 students.</p></div></li>
+        <li><span class="when">2013</span><div><b>M.Ed., secondary math education</b><p>Antioch University. Washington K–8 teaching certificate with a math endorsement.</p></div></li>
+        <li><span class="when">2006</span><div><b>BA, English and philosophy</b><p>Ohio University, with a focus on poetry and fourth-century BCE Athens.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="close" aria-label="Closing">
+    <div class="wrap">
+      <p class="voice">Does the student see it? Can they name its shape? Do they belong in the room? Is it true? Four questions. I ask them every time.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">Built by Jon Taylor with Claude. No tracking, no cookies, nothing stored.</div>
+</footer>
+
+<script>
+(function () {
+  // ---------- Factory style: area model, 2/3 × 3/4 ----------
+  (function () {
+    var CA = '#378ADD', CB = '#D85A30', CO = '#BA7517', BG = '#fdf8f0', LN = '#c8b89a';
+    var grid = document.getElementById('mul-grid'), say = document.getElementById('mul-say');
+    var sum = document.getElementById('mul-sum'), next = document.getElementById('mul-next'), reset = document.getElementById('mul-reset');
+    var SAYS = [
+      'One whole square. We want <b>2/3 × 3/4</b>: two thirds <b>of</b> three fourths.',
+      '<b>Start with B.</b> 3/4 of the whole is 3 of its 4 columns.',
+      '<b>Take A of it.</b> 2/3 of those columns is 2 of 3 rows. Where they overlap is 2/3 of 3/4.',
+      '<b>Count the pieces.</b> 6 of the 12 pieces in the whole square: 2/3 × 3/4 = 6/12 = 1/2.'
+    ];
+    var BTNS = ['▶ Start with 3/4', '▶ Take 2/3 of it', '▶ Count the pieces', '↺ Try it yourself'];
+    var s = 3, touched = false;
+    function draw() {
+      var showB = s >= 1, showA = s >= 2, rows = 3, cols = 4, cs = 44, r, c;
+      var h = '<div class="fx-toplbl" style="width:' + (cols * cs) + 'px"><span style="width:' + (3 * cs) + 'px">' + (showB ? '3/4' : '') + '</span></div>';
+      h += '<div class="fx-arearow"><div class="fx-sidelbl" style="height:' + (rows * cs) + 'px"><span style="height:' + (2 * cs) + 'px">' + (showA ? '2/3' : '') + '</span></div>';
+      h += '<div class="fx-area" style="grid-template-columns:repeat(' + cols + ',' + cs + 'px)">';
+      for (r = 0; r < rows; r++) for (c = 0; c < cols; c++) {
+        var inA = showA && r < 2, inB = showB && c < 3;
+        var bg = inA && inB ? CO : inA ? CA + '66' : inB ? CB + '66' : BG;
+        var rb = c < cols - 1 ? 'border-right:1.5px solid ' + LN + ';' : '';
+        var bb = r < rows - 1 && showA ? 'border-bottom:1.5px solid ' + LN + ';' : '';
+        h += '<div style="width:' + cs + 'px;height:' + cs + 'px;background:' + bg + ';' + rb + bb + '"></div>';
+      }
+      grid.innerHTML = h + '</div></div>';
+      say.className = 'fx-say' + (s === 3 ? ' good' : '');
+      say.innerHTML = SAYS[s];
+      sum.innerHTML = s === 3 ? '2/3 × 3/4 = 6/12 = <span class="g">1/2</span>' : '';
+      next.textContent = s === 3 && touched ? '↺ Try it again' : BTNS[s];
+      next.className = 'fx-btn ' + (s === 3 ? 'teal' : 'orange');
+      reset.hidden = !touched || s === 0 || s === 3;
+    }
+    next.addEventListener('click', function () { touched = true; s = s === 3 ? 0 : s + 1; draw(); });
+    reset.addEventListener('click', function () { s = 0; draw(); next.focus(); });
+    draw();
+  })();
+
+  // ---------- Factory style: re-cut to add, 3/4 + 1/6 ----------
+  (function () {
+    var rowsEl = document.getElementById('add-rows'), say = document.getElementById('add-say');
+    var sum = document.getElementById('add-sum'), next = document.getElementById('add-next'), reset = document.getElementById('add-reset');
+    var phase = 'done', touched = false;
+    function bar(cuts, filled, cls, splitA) {
+      var h = '<div class="fx-bar">';
+      for (var i = 0; i < cuts; i++) {
+        var c = 'fx-cell';
+        if (i < filled) c += ' ' + (splitA != null ? (i < splitA ? 'fa' : 'fb') : cls);
+        h += '<div class="' + c + '"></div>';
+      }
+      return h + '</div>';
+    }
+    function row(cls, label, cuts, filled, fillCls, splitA) {
+      return '<div class="fx-row ' + cls + '"><div class="fx-lbl"><span class="n">' + label + '</span><span>the whole cut into ' + cuts + '</span></div>' +
+        bar(cuts, filled, fillCls, splitA) + '<div class="fx-count">' + filled + ' of ' + cuts + ' pieces</div></div>';
+    }
+    function draw() {
+      var recut = phase === 'recut' || phase === 'done';
+      var h = row('a', '3/4', recut ? 12 : 4, recut ? 9 : 3, 'fa') + '<div class="fx-op">+</div>' + row('b', '1/6', recut ? 12 : 6, recut ? 2 : 1, 'fb');
+      if (phase === 'done') h += '<div class="fx-op">=</div>' + row('r', '11/12', 12, 11, null, 9);
+      rowsEl.innerHTML = h;
+      sum.innerHTML = '';
+      if (phase === 'raw') {
+        say.className = 'fx-say';
+        say.innerHTML = 'Two piles of pieces, but they are <b>not the same size</b>. Press <b>Combine</b> and see what happens.';
+        next.textContent = '▶ Combine them'; next.className = 'fx-btn orange';
+      } else if (phase === 'blocked') {
+        say.className = 'fx-say stop';
+        say.innerHTML = '✋ <b>I cannot.</b> One pile is in <b>1/4</b> pieces, the other in <b>1/6</b> pieces. Counting them together would be like adding 3 apples to 1 orange. <b>Re-cut both to one common mould first.</b>';
+        next.textContent = '🔧 Re-cut both to a common mould'; next.className = 'fx-btn teal';
+      } else if (phase === 'recut') {
+        say.className = 'fx-say';
+        say.innerHTML = 'Re-cut. Both are now in <b>1/12</b> pieces, the smallest mould that 4 and 6 both fit into. 3/4 became 9/12, and 1/6 became 2/12.';
+        next.textContent = '▶ Combine them'; next.className = 'fx-btn orange';
+      } else {
+        say.className = 'fx-say good';
+        say.innerHTML = 'Same-size pieces count together. The bottom stays <b>12</b>: re-cutting never changed how big the whole is.';
+        sum.innerHTML = '3/4 + 1/6 = 9/12 + 2/12 = <span class="g">11/12</span>';
+        next.textContent = touched ? '↺ Try it again' : '↺ Try it yourself'; next.className = 'fx-btn teal';
+      }
+      reset.hidden = !touched || phase === 'raw' || phase === 'done';
+    }
+    var ORDER = { raw: 'blocked', blocked: 'recut', recut: 'done', done: 'raw' };
+    next.addEventListener('click', function () { touched = true; phase = ORDER[phase]; draw(); });
+    reset.addEventListener('click', function () { phase = 'raw'; draw(); next.focus(); });
+    draw();
+  })();
+
+  // ---------- PEMDAS Coach style: Warm-Up, which part first? ----------
+  (function () {
+    var B = function (op, tag) { return { op: op, tag: tag, bin: true }; };
+    var STEPS = [
+      { toks: [{ t: '3' }, B('+', 'AS'), { t: '4' }, B('×', 'MD'), { op: '(', tag: 'P' }, { t: '6' }, B('−', 'AS'), { t: '2' }, { t: ')' }, { sup: '2' }], box: [4, 8],
+        choices: [
+          { t: '3 + 4', ok: false, fb: 'Not yet. Adding waits until the multiplying is done.' },
+          { t: '4 × (6 − 2)', ok: false, fb: 'Not yet. The exponent belongs to (6 − 2), so the parentheses and the exponent come before multiplying.' },
+          { t: '(6 − 2)', ok: true, fb: 'Yes. Parentheses first: 6 − 2 = 4.' }],
+        why: 'Parentheses: 6 − 2 = 4' },
+      { toks: [{ t: '3' }, B('+', 'AS'), { t: '4' }, B('×', 'MD'), { t: '4' }, { sup: '2' }], box: [4, 5],
+        choices: [
+          { t: '4 × 4', ok: false, fb: 'Not yet. The exponent belongs only to the second 4, so square it first.' },
+          { t: '4²', ok: true, fb: 'Yes. Exponent next: 4² = 16.' },
+          { t: '3 + 4', ok: false, fb: 'Not yet. Adding waits until the multiplying is done.' }],
+        why: 'Exponent: 4² = 16' },
+      { toks: [{ t: '3' }, B('+', 'AS'), { t: '4' }, B('×', 'MD'), { t: '16' }], box: [2, 4],
+        choices: [
+          { t: '3 + 4', ok: false, fb: 'Not yet. Multiplying comes before adding, even though 3 + 4 is on the left.' },
+          { t: '4 × 16', ok: true, fb: 'Yes. Multiply: 4 × 16 = 64.' }],
+        why: 'Multiply: 4 × 16 = 64' },
+      { toks: [{ t: '3' }, B('+', 'AS'), { t: '64' }], box: [0, 2],
+        choices: [{ t: '3 + 64', ok: true, fb: 'Yes. Add last: 3 + 64 = 67.' }],
+        why: 'Add: 3 + 64 = 67' }
+    ];
+    var lines = document.getElementById('pc-lines'), exprEl = document.getElementById('pc-expr');
+    var choices = document.getElementById('pc-choices'), fb = document.getElementById('pc-fb'), btn = document.getElementById('pc-next');
+    var cueStep = document.getElementById('pc-step'), cueTags = document.getElementById('pc-tags');
+    var k = STEPS.length, playing = false, lastFb = null;
+    function tok(x, tags) {
+      if (x.sup) return tags ? '<span class="op supop"><sup>' + x.sup + '</sup><span class="tag" aria-hidden="true">E</span></span>' : '<sup>' + x.sup + '</sup>';
+      if (x.op) { var s = tags ? '<span class="op">' + x.op + '<span class="tag" aria-hidden="true">' + x.tag + '</span></span>' : x.op; return x.bin ? ' ' + s + ' ' : s; }
+      return x.t;
+    }
+    function exprHtml(step, box) {
+      var tags = cueTags.checked, h = '';
+      step.toks.forEach(function (x, i) {
+        if (box && i === step.box[0]) h += '<span class="hl">';
+        h += tok(x, tags);
+        if (box && i === step.box[1]) h += '</span>';
+      });
+      return h;
+    }
+    function render() {
+      lines.innerHTML = '';
+      for (var j = 0; j < k; j++) {
+        var li = document.createElement('li');
+        li.innerHTML = '<span class="snum">Step ' + (j + 1) + '</span><span class="ln">' + exprHtml(STEPS[j], false) + '</span><span class="why">' + STEPS[j].why + '</span>';
+        lines.appendChild(li);
+      }
+      choices.textContent = '';
+      if (k >= STEPS.length) {
+        exprEl.innerHTML = '= 67';
+        choices.hidden = true;
+        fb.className = 'pc-fb ' + (lastFb ? 'good' : 'info');
+        fb.textContent = lastFb || 'Parentheses, then the exponent, then multiply, then add.';
+        btn.textContent = playing ? 'Try it again' : 'Try it yourself';
+        btn.className = 'pc-btn primary';
+        return;
+      }
+      exprEl.innerHTML = exprHtml(STEPS[k], cueStep.checked);
+      choices.hidden = false;
+      STEPS[k].choices.forEach(function (ch) {
+        var b = document.createElement('button');
+        b.type = 'button'; b.className = 'pc-btn'; b.textContent = ch.t;
+        b.addEventListener('click', function () {
+          if (ch.ok) { lastFb = ch.fb; k++; render(); var f = choices.querySelector('button'); (f || btn).focus(); }
+          else { fb.className = 'pc-fb bad'; fb.textContent = ch.fb; }
+        });
+        choices.appendChild(b);
+      });
+      fb.className = 'pc-fb ' + (lastFb ? 'good' : 'info');
+      fb.textContent = lastFb || 'Which part comes first? Tap it.';
+      btn.textContent = 'Start over';
+      btn.className = 'pc-btn';
+    }
+    btn.addEventListener('click', function () { playing = true; k = 0; lastFb = null; render(); var f = choices.querySelector('button'); if (f) f.focus(); });
+    cueStep.addEventListener('change', render);
+    cueTags.addEventListener('change', render);
+    render();
+  })();
+
+  // ---------- Grade lines: PreK (-1) to 12, with the tool's range as a band ----------
+  var GRADES = ['P', 'K', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12'];
+  Array.prototype.forEach.call(document.querySelectorAll('.gline'), function (line) {
+    var from = Number(line.getAttribute('data-from')), to = Number(line.getAttribute('data-to'));
+    var band = document.createElement('span');
+    band.className = 'band' + (line.getAttribute('data-teacher') ? ' teach' : '');
+    band.style.left = ((from + 1) / 14 * 100) + '%';
+    band.style.width = ((to - from + 1) / 14 * 100) + '%';
+    line.appendChild(band);
+    GRADES.forEach(function (label, i) {
+      var g = i - 1, s = document.createElement('span');
+      s.className = 'g' + (g >= from && g <= to ? ' in' : '');
+      s.textContent = label;
+      line.appendChild(s);
+    });
+  });
+
+  // ---------- Number path, 1 to 10 ----------
+  var squares = document.getElementById('path-squares');
+  var status = document.getElementById('path-status');
+  var pos = 4;
+  for (var i = 1; i <= 10; i++) { var s = document.createElement('div'); s.className = 'sq'; s.textContent = i; squares.appendChild(s); }
+  function drawPath() {
+    Array.prototype.forEach.call(squares.children, function (sq, idx) {
+      var n = idx + 1;
+      sq.className = 'sq' + (n === pos ? ' here' : n < pos ? ' passed' : '');
+      if (n === pos) sq.setAttribute('aria-current', 'step'); else sq.removeAttribute('aria-current');
+    });
+    if (pos === 0) status.textContent = 'At the start. Move to square 1.';
+    else if (pos === 10) status.textContent = 'You’re on 10. You made it to the end.';
+    else status.textContent = 'You’re on ' + pos + '. ' + (10 - pos) + ' more to get to 10.';
+    document.getElementById('path-1').disabled = pos >= 10;
+    document.getElementById('path-2').disabled = pos >= 9;
+  }
+  document.getElementById('path-1').addEventListener('click', function () { pos = Math.min(10, pos + 1); drawPath(); });
+  document.getElementById('path-2').addEventListener('click', function () { pos = Math.min(10, pos + 2); drawPath(); });
+  document.getElementById('path-0').addEventListener('click', function () { pos = 0; drawPath(); });
+  drawPath();
+})();
+</script>
+
+</body>
+</html>
