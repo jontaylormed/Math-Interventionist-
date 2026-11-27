@@ -57,6 +57,7 @@ Open `index.html` in any modern browser.
 
 - **Page text and code:** [CC BY-NC-SA 4.0](LICENSE).
 - **Photo of Jon Taylor** (`assets/art/jon-taylor.jpg`): © Jon Taylor, all rights reserved. Not covered by the license above.
+- **Share image** (`assets/art/share.png`, the link preview): includes the photo above, so the same reservation applies to it.
 - **Mr. Fraction artwork** and **tool screenshots:** from my Mr. Fraction and teaching-tool repositories, CC BY-NC-SA 4.0.
 - **Typefaces:** bundled in `assets/fonts/`, each under the [SIL Open Font License 1.1](https://openfontlicense.org/):
 
