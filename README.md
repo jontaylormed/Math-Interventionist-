@@ -18,7 +18,7 @@ How I teach students who are stuck in math, the research behind it, and the free
 |---|---|
 | Opening | Three small hands-on demos styled like my tools: multiplying fractions on an area model, re-cutting fractions to add them, and a PEMDAS Coach warm-up with Step Box and PEMDAS Tags you can turn on and off. Each opens on its finished answer and can be replayed step by step. |
 | Four beliefs | See it first, structure before numbers, no one feels remedial, and check every claim. Each comes with tagged research: the source, what it found, and where it falls short. |
-| The tools, on a grade line | Fourteen live tools, each with a preschool-to-grade-12 number line showing the grades it serves, a screenshot, and numbered marks showing which beliefs it puts into practice. Plus a small number path demo for ages 4–9. |
+| The tools, on a grade line | Sixteen live tools, from kindergarten to calculus, each with a preschool-to-grade-12 number line showing the grades it serves, a screenshot, and numbered marks showing which beliefs it puts into practice. Plus a small number path demo for ages 4–9. |
 | How I check what AI builds | The tests, answer-leak scans and sourcing rules behind the tools. |
 | Coaching teachers on AI | What teachers do in a coaching session and what they take away. |
 | How I support teachers | Workshops, coaching, and support in tiers. |
